@@ -43,14 +43,14 @@ make MACHINE=HORACO_ZX_AFGW_SWTG218ANS_150
 - SFP+ port with a 10G module
 - LEDs: green on 2.5G link/activity and amber on 1G/100M/10M link/activity per
   RJ45 port; blue on 10G and green on 2.5G/1G/100M on the SFP+ port; `SYS` LED
+- PoE (RTL8238B), tested with devices on ports 1 and 2. It needs the PoE
+  controller firmware from your own OEM firmware file: see [PoE](../poe.md),
+  Quick start.
 
 ### Not verified
 
 - SFP+ with 1G and 2.5G modules
 - Reset button (`GPIO48`, taken over from the V2.0.2 definition)
-- PoE: the PoE controller needs a firmware upload from the switch at every cold
-  start, which RTLPlayground does not do on this target, so PoE stays off. See
-  issue #265 / #712 for the work on PoE support.
 
 ### LED configuration
 
