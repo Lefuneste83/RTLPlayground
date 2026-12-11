@@ -37,6 +37,7 @@
 #include "httpd/page_impl.h"
 #include "boot.h"
 #include "sfp.h"
+#include "poe.h"
 
 extern __code const struct machine machine;
 extern __xdata uint32_t flash_size;
@@ -1251,6 +1252,10 @@ static void handle_tick(void)
 			arp_age_secs = 0;
 			uip_arp_timer();
 		}
+#ifdef POE_PRESENT
+		// PoE housekeeping: energy counters, PD events
+		poe_tick();
+#endif
 
 #ifdef DEBUG
 		print_sfr_data();
@@ -1662,6 +1667,11 @@ void main(void)
 	print_string("\nInitializing Flash controller\n");
 	flash_init(machine.flash_sio ? 0 : 1);
 
+#ifdef POE_PRESENT
+	// Keep a running PSE (warm reboot) or upload its firmware now (see poe_hold()).
+	poe_hold();
+#endif
+
 	// Set default for SFP pins so we can start up a module already inserted
 	sfp_pins_last = 0x33; // signal LOS and no module inserted (for both slots, even if only 1 present)
 	// We have not detected any link
@@ -1747,6 +1757,11 @@ void main(void)
 	rtl837x_init();
 	delay(1000);
 
+#ifdef POE_PRESENT
+	// Only if the early hook (poe_hold) could not reach the PSE.
+	poe_bringup();
+#endif
+
 	check_and_flash_update_image();
 
 	syslog_init();
@@ -1803,6 +1818,10 @@ void main(void)
 	early_boot_handle_button();
 
 	execute_config();
+#ifdef POE_PRESENT
+	// Now that `poe port N off` lines of the config are known, power the ports
+	poe_apply();
+#endif
 	// After the config so the entry lands in the final management VLAN
 	port_l2_static_mgmt(uip_ethaddr.addr, management_vlan, false);
 	/* After the config: a name from it wins, otherwise derive one. */
