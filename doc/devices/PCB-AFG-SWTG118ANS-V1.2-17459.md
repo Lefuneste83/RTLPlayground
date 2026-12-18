@@ -40,7 +40,8 @@ make MACHINE=HORACO_ZX_AFGW_SWTG218ANS_150
 ### What works
 
 - All eight RJ45 ports 2.5G, 1G, 100M
-- SFP+ port with a 10G module
+- SFP+ port with a 10G module; module detection on `GPIO30` (low with a module
+  inserted, high with the cage empty)
 - LEDs: green on 2.5G link/activity and amber on 1G/100M/10M link/activity per
   RJ45 port; blue on 10G and green on 2.5G/1G/100M on the SFP+ port; `SYS` LED
 
