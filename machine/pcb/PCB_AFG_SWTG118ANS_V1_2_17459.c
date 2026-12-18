@@ -1,18 +1,6 @@
 #define MACHINE_CHIPSET RTL8373
 #include "machine_defs.h"
 
-/*
- * PCB-AFG-SWTG118ANS-V1.2-17459. Same ports, reset pin and MAC offset as
- * PCB_AFGW_SWTG218ANS_V2_0_2_23308; different LED wiring, and the SFP+ module
- * detect pin is GPIO30 (GPIO38 stays low with the cage empty on this board).
- *
- * LED configuration taken from the OEM V100.9.9 LED init routine:
- *   LED1_0_SET0 = 0x01410141, LED3_2_SET0 = 0x01410174, LED3_0_SET1[7:0] = 0
- *   LED1_0_SET1 = 0x00000140, LED3_2_SET1[15:0] = 0x0155, LED3_0_SET1[19:16] = 0xf
- *   PORT_SET_SEL[17:16] = 1 (SFP port uses set 1)
- *   PIN_MUX_0 bits 27, 29 = 1; LED_GLB_IO_EN bit 29 = 1, bit 27 = 0
- *   LED_GLB_MUX_1..6 are NOT written: hardware default pad mux.
- */
 __code const struct machine machine = {
 	MACHINE_COMMON_SETTING,
 	.mac_flash_offset = 0x1FC000,
